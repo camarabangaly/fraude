@@ -1,0 +1,14 @@
+stages:
+  generate:
+    cmd: python -m src.generator history
+    deps: [src/generator.py]
+    params: [data]
+    outs: [data/raw/transactions.csv]
+  prepare:
+    cmd: python -m src.prepare
+    deps: [data/raw/transactions.csv, src/prepare.py, src/features.py, src/validate.py]
+    outs: [data/features.parquet]
+  train:
+    cmd: python -m src.train
+    deps: [data/features.parquet, src/train.py]
+    params: [train]

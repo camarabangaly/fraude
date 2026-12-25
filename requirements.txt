@@ -1,0 +1,16 @@
+pyspark==4.2.1
+mlflow==3.19.0
+scikit-learn==1.9.1
+optuna==5.1.0
+pandera==0.37.1
+pandas==2.3.3
+pyarrow==26.0.1
+evidently==0.7.23
+sqlalchemy==2.1.10
+pymysql==1.2.4
+cryptography==51.0.1
+kafka-python==3.0.13
+dvc==3.67.1
+pyyaml
+pytest==9.2.0
+ruff==0.17.8

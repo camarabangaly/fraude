@@ -1,0 +1,62 @@
+schema: '2.0'
+stages:
+  generate:
+    cmd: python -m src.generator history
+    deps:
+    - path: src/generator.py
+      hash: md5
+      md5: eaa420765779e5259e9a84a5b386cadd
+      size: 3523
+    params:
+      params.yaml:
+        data:
+          n_history: 50000
+          seed: 42
+    outs:
+    - path: data/raw/transactions.csv
+      hash: md5
+      md5: 73763641466a65195f8180dca0224914
+      size: 2831885
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/transactions.csv
+      hash: md5
+      md5: 73763641466a65195f8180dca0224914
+      size: 2831885
+    - path: src/features.py
+      hash: md5
+      md5: c376c5c5e41759093d4deef2406d4c88
+      size: 730
+    - path: src/prepare.py
+      hash: md5
+      md5: e7beeff285a079551e0a37dbe05cf247
+      size: 1301
+    - path: src/validate.py
+      hash: md5
+      md5: a285d0698beae7f187be76e7cad1b9ab
+      size: 743
+    outs:
+    - path: data/features.parquet
+      hash: md5
+      md5: 7e4c954ea935d2a47be870c0116c9382.dir
+      size: 890679
+      nfiles: 4
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/features.parquet
+      hash: md5
+      md5: 7e4c954ea935d2a47be870c0116c9382.dir
+      size: 890679
+      nfiles: 4
+    - path: src/train.py
+      hash: md5
+      md5: 7c74bdbb3d37347d4a41877cd3a29224
+      size: 6556
+    params:
+      params.yaml:
+        train:
+          n_trials: 10
+          min_pr_auc: 0.6
+          tolerance: 0.01
