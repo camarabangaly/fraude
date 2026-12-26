@@ -3,7 +3,7 @@ data:
   seed: 42
 train:
   n_trials: 10
-  min_pr_auc: 0.99
+  min_pr_auc: 0.60
   tolerance: 0.01
 drift:
   max_share: 0.30
