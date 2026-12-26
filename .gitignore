@@ -7,3 +7,4 @@ data/reference.parquet
 data/checkpoints/
 data/drift_report.html
 data/retrain/features.parquet
+reports/
