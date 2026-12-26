@@ -1,0 +1,10 @@
+cd ~/fraude
+source ~/airflow-venv/bin/activate
+export AIRFLOW_HOME=~/fraude-airflow
+export AIRFLOW__CORE__DAGS_FOLDER=~/fraude/dags
+export AIRFLOW__CORE__LOAD_EXAMPLES=false
+export AIRFLOW__CORE__PARALLELISM=1
+export AIRFLOW__API__PORT=8081
+export AIRFLOW__API__WORKERS=1
+export AIRFLOW__CORE__EXECUTION_API_SERVER_URL=http://localhost:8081/execution/
+airflow standalone

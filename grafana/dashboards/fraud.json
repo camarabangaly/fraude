@@ -1,0 +1,236 @@
+{
+ "uid": "fraude",
+ "title": "Fraude en temps r\u00e9el",
+ "refresh": "5s",
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "schemaVersion": 39,
+ "panels": [
+  {
+   "id": 1,
+   "title": "Transactions",
+   "type": "stat",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mysql"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mysql"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT COUNT(*) AS n FROM predictions WHERE $__timeFilter(scored_at)"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Alertes",
+   "type": "stat",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mysql"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mysql"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT COUNT(*) AS n FROM alerts WHERE $__timeFilter(scored_at)"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Trait\u00e9es en moins de 2 s (%)",
+   "type": "stat",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mysql"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mysql"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT 100*AVG(latency_ms < 2000) AS pct FROM predictions WHERE $__timeFilter(scored_at)"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Derni\u00e8re version utilis\u00e9e",
+   "type": "stat",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mysql"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mysql"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT model_version FROM predictions ORDER BY scored_at DESC LIMIT 1"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "D\u00e9bit et alertes par seconde",
+   "type": "timeseries",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mysql"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mysql"
+     },
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT $__timeGroupAlias(scored_at,'10s'), COUNT(*)/10 AS \"transactions\", SUM(is_alert)/10 AS \"alertes\" FROM predictions WHERE $__timeFilter(scored_at) GROUP BY 1 ORDER BY 1"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Latence (ms)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mysql"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mysql"
+     },
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT $__timeGroupAlias(scored_at,'10s'), AVG(latency_ms) AS \"moyenne\", MAX(latency_ms) AS \"max\" FROM predictions WHERE $__timeFilter(scored_at) GROUP BY 1 ORDER BY 1"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Derni\u00e8res alertes",
+   "type": "table",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mysql"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 12,
+    "w": 14,
+    "h": 10
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mysql"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT ts, amount, merchant, country, ROUND(score,3) AS score FROM alerts WHERE $__timeFilter(scored_at) ORDER BY scored_at DESC LIMIT 50"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Contr\u00f4les de d\u00e9rive",
+   "type": "table",
+   "datasource": {
+    "type": "mysql",
+    "uid": "mysql"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 12,
+    "w": 10,
+    "h": 10
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "mysql",
+      "uid": "mysql"
+     },
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT checked_at, ROUND(100*drift_share,1) AS derive_pct, drifted FROM drift_reports ORDER BY id DESC LIMIT 20"
+    }
+   ]
+  }
+ ]
+}
