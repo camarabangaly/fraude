@@ -20,7 +20,7 @@ services:
     environment:
       MYSQL_DATABASE: fraud
       MYSQL_USER: fraud
-      MYSQL_PASSWORD: fraud
+      MYSQL_PASSWORD: demo
       MYSQL_ROOT_PASSWORD: root
     volumes:
       - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql
