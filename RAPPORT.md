@@ -39,7 +39,8 @@ Dérive injectée : montants multipliés par 3 et nouveaux pays (US, CN, AE).
 - La ligne v4 repose sur 38 fraudes seulement : ces chiffres restent indicatifs.
 
 ## 4. Orchestration, surveillance et CI
-- `fraud_drift_check` (toutes les 10 min) : sans dérive, le réentraînement est ignoré.
+- `fraud_drift_check` (toutes les 10 min) : au retour du trafic normal, la dérive a été détectée,
+  les 6 tâches ont réussi et un nouveau modèle a été promu. Ensuite, le réentraînement a été ignoré.
 - `fraud_weekly_retrain` : un modèle moins bon (PR-AUC 0,688 contre 0,760) a été refusé par le quality gate.
 - Grafana : 95,5 % des 40 148 transactions enregistrées traitées en moins de 2 s, avec des pics
   d'environ 11 s. Ce total inclut les essais du premier consumer Python.
@@ -48,5 +49,5 @@ Dérive injectée : montants multipliés par 3 et nouveaux pays (US, CN, AE).
 ## 5. Limites
 - L'objectif de 2 s n'est pas tenu à 100 % sur une machine de 7 Go.
 - Les étiquettes de fraude sont disponibles immédiatement, ce qui est irréaliste.
-- La correction de la dérive a été lancée à la main ; les DAG automatisent ces mêmes commandes.
+- La première correction de dérive a été lancée à la main ; la boucle automatique a été validée ensuite.
 - Mots de passe en clair, un seul broker Kafka, Airflow en mode standalone.
