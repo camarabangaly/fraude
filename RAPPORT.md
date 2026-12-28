@@ -51,3 +51,8 @@ Dérive injectée : montants multipliés par 3 et nouveaux pays (US, CN, AE).
 - Les étiquettes de fraude sont disponibles immédiatement, ce qui est irréaliste.
 - La première correction de dérive a été lancée à la main ; la boucle automatique a été validée ensuite.
 - Mots de passe en clair, un seul broker Kafka, Airflow en mode standalone.
+
+## 6. Validation complémentaire (28 décembre)
+- Deux réentraînements ont été refusés par le quality gate (PR-AUC 0,592 contre 0,648).
+- Avec de nouvelles données, la v7 a été promue (PR-AUC 0,708 contre 0,709, dans la tolérance de 0,01).
+- En temps réel sur 5 647 transactions dérivées : 3,0 % d'alertes, rappel 73 %, précision 57 %.
